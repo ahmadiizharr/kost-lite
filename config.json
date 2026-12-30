@@ -1,0 +1,41 @@
+{
+  "kost": {
+    "nama": "Kost-Lite",
+    "alamat": "Jl. Lorem Ipsum No. 12, Dolor Sit Amet",
+    "wa": "620000000000",
+    "rekening": "Bank Lorem 000-000-0000 a.n. Kost-Lite"
+  },
+  "dataContoh": true,
+  "deposit": 300000,
+  "jamTahanBooking": 24,
+  "tipe": {
+    "standar": { "nama": "Standar", "harga": 950000, "ukuran": "3 x 3 m", "isi": ["Kasur single", "Meja belajar", "Kipas angin", "Kamar mandi luar"] },
+    "plus": { "nama": "Plus", "harga": 1350000, "ukuran": "3 x 4 m", "isi": ["Kasur queen", "Meja dan lemari", "AC", "Kamar mandi dalam"] },
+    "studio": { "nama": "Studio", "harga": 1850000, "ukuran": "4 x 5 m", "isi": ["Kasur queen", "Dapur kecil", "AC dan water heater", "Kamar mandi dalam"] }
+  },
+  "kamar": [
+    { "no": "101", "tipe": "standar" }, { "no": "102", "tipe": "standar" }, { "no": "103", "tipe": "plus" }, { "no": "104", "tipe": "plus" },
+    { "no": "201", "tipe": "standar" }, { "no": "202", "tipe": "standar" }, { "no": "203", "tipe": "plus" }, { "no": "204", "tipe": "plus" },
+    { "no": "301", "tipe": "plus" }, { "no": "302", "tipe": "plus" }, { "no": "303", "tipe": "studio" }, { "no": "304", "tipe": "studio" }
+  ],
+  "whatsapp": { "pengingatOtomatis": true, "jamMulai": 9, "jamSelesai": 20 },
+  "pesanBooking": {
+    "kodeBaru": "Halo {nama}, booking kamar {kamar} di {kost} sudah kami terima.\n\nKode booking: {kode}\nMasuk: {masuk}\nLama sewa: {durasi} bulan\n\nKamar ditahan {jam} jam sambil menunggu persetujuan. Simpan kode ini untuk mengecek tagihan.",
+    "pemilik": "Booking baru di {kost}\n\nKode: {kode}\nKamar: {kamar}\nNama: {nama}\nWhatsApp: +{wa}\nMasuk: {masuk}, {durasi} bulan\n\nBuka halaman pemilik untuk menyetujui.",
+    "disetujui": "Halo {nama}, booking {kode} untuk kamar {kamar} disetujui.\n\nTagihan pertama: {jumlah} (sudah termasuk deposit)\nJatuh tempo: {tempo}\nTransfer ke: {rekening}\n\nSampai ketemu di {kost}, {alamat}.",
+    "ditolak": "Halo {nama}, maaf, booking {kode} untuk kamar {kamar} belum bisa kami setujui. Kamu bisa memilih kamar lain yang masih kosong.",
+    "kedaluwarsa": "Halo {nama}, waktu tunggu booking {kode} untuk kamar {kamar} sudah habis dan kamarnya dibuka lagi. Silakan booking ulang kalau masih berminat.",
+    "lunas": "Halo {nama}, pembayaran {jumlah} untuk kamar {kamar} (jatuh tempo {tempo}) sudah kami terima. Kode: {kode}. Terima kasih!",
+    "kirimKode": "Halo {nama}, ini kode booking kamar {kamar} di {kost}: {kode}",
+    "survei": "Halo {nama}, jadwal survei {kost} tercatat untuk {tanggal}. Alamat: {alamat}. Balas pesan ini kalau ingin mengubah jadwal.",
+    "surveiPemilik": "Permintaan survei {kost}: {nama}, +{wa}, tanggal {tanggal}."
+  },
+  "tahapPengingat": [7, 3, 0, -3, -7],
+  "pesan": {
+    "7": "Halo {nama}, tagihan kamar {kamar} sebesar {jumlah} jatuh tempo {tempo}, {sisa} hari lagi. Kode: {kode}. Terima kasih!",
+    "3": "Halo {nama}, {sisa} hari lagi tagihan kamar {kamar} jatuh tempo ({tempo}). Jumlahnya {jumlah}, transfer ke {rekening}. Kode: {kode}.",
+    "0": "Halo {nama}, tagihan kamar {kamar} sebesar {jumlah} jatuh tempo hari ini. Transfer ke {rekening}, lalu balas pesan ini dengan bukti bayar. Kode: {kode}.",
+    "-3": "Halo {nama}, tagihan kamar {kamar} sebesar {jumlah} sudah lewat {sisa} hari dari jatuh tempo ({tempo}). Mohon segera dibayar ya. Kode: {kode}.",
+    "-7": "Halo {nama}, tagihan kamar {kamar} ({jumlah}) sudah lewat {sisa} hari dari {tempo}. Kalau ada kendala, kabari kami supaya bisa dibicarakan. Kode: {kode}."
+  }
+}

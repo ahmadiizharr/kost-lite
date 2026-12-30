@@ -1,0 +1,6 @@
+.pitaDemo{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 24px;padding:6px clamp(16px,2.6vw,36px);background:#2a211b;color:#fff;font-size:15px;line-height:1.4}
+.pitaDemo p{margin:4px 0}
+.pitaDemo div{display:flex;flex-wrap:wrap;gap:0 20px}
+.pitaDemo a,.pitaDemo button{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:#ffd35c;font:600 15px Figtree,sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.pitaDemo a:hover,.pitaDemo button:hover{color:#fff}
+.pitaDemo :focus-visible{outline:3px solid #ffd35c;outline-offset:2px}

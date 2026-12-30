@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kost-Lite</title>
+<meta name="description" content="Pilih kamar kost langsung dari denah, ajukan booking, dan dapatkan pengingat sebelum jatuh tempo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@600;700&family=Figtree:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<a class="lompat" href="#isi">Langsung ke isi</a>
+
+<header class="atas">
+  <a class="logo" href="#top">Kost-Lite</a>
+  <nav aria-label="Menu utama">
+    <a href="#kamar">Kamar</a>
+    <a href="#fasilitas">Fasilitas</a>
+    <a href="#pengingat">Cek tagihan</a>
+  </nav>
+  <a class="tombol" href="#booking">Booking</a>
+</header>
+
+<main id="isi">
+  <section class="hero" id="top">
+    <div class="judul">
+      <h1>Pilih kamar kost langsung dari denahnya</h1>
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Klik kamar yang kosong untuk melihat harga dan isinya.</p>
+    </div>
+    <svg id="gedung" viewBox="0 0 640 540" role="group" aria-label="Denah kamar Kost-Lite"></svg>
+    <div class="pilihan" id="pilihan" aria-live="polite"></div>
+  </section>
+
+  <section class="pita" id="kamar">
+    <div class="kepala">
+      <h2>Tiga tipe kamar</h2>
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.</p>
+    </div>
+    <div class="tipe" id="tipe"></div>
+  </section>
+
+  <section class="siap" id="siap">
+    <div class="kepala">
+      <h2 id="judulSiap">Kamar siap ditempati</h2>
+      <div class="saring" id="saringTipe" role="group" aria-label="Saring tipe kamar"></div>
+    </div>
+    <div class="etalase" id="etalase"></div>
+  </section>
+
+  <section class="fasilitas" id="fasilitas">
+    <figure class="besar">
+      <img src="/img/jemuran.svg" alt="Ilustrasi area jemur di rooftop" width="800" height="560">
+      <figcaption><h3>Area jemur di rooftop</h3><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p></figcaption>
+    </figure>
+    <div class="teks">
+      <h2>Dipakai bersama, dirawat bersama</h2>
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+      <ul>
+        <li>Wi-Fi di semua lantai</li>
+        <li>Air dan listrik termasuk</li>
+        <li>CCTV area umum</li>
+        <li>Kunci gerbang sendiri</li>
+      </ul>
+    </div>
+    <figure>
+      <img src="/img/dapur.svg" alt="Ilustrasi dapur bersama" width="800" height="560" loading="lazy">
+      <figcaption><h3>Dapur bersama</h3><p>Ut enim ad minim veniam, quis nostrud exercitation.</p></figcaption>
+    </figure>
+    <figure>
+      <img src="/img/parkir.svg" alt="Ilustrasi parkir motor" width="800" height="560" loading="lazy">
+      <figcaption><h3>Parkir motor</h3><p>Duis aute irure dolor in reprehenderit in voluptate.</p></figcaption>
+    </figure>
+  </section>
+
+  <section class="booking" id="booking">
+    <div class="kepala">
+      <h2>Booking kamar</h2>
+      <p id="infoTahan">Kamar ditahan untukmu selama menunggu persetujuan pemilik. Belum ada pembayaran di tahap ini.</p>
+    </div>
+    <form id="formBooking" novalidate>
+      <div class="isian">
+        <label for="bKamar">Kamar</label>
+        <select id="bKamar" required></select>
+      </div>
+      <div class="isian">
+        <label for="bMasuk">Tanggal masuk</label>
+        <input id="bMasuk" type="date" required>
+      </div>
+      <fieldset class="isian lebar">
+        <legend>Lama sewa</legend>
+        <div class="durasi">
+          <label><input type="radio" name="durasi" value="1"><span>1 bulan</span></label>
+          <label><input type="radio" name="durasi" value="3" checked><span>3 bulan</span></label>
+          <label><input type="radio" name="durasi" value="6"><span>6 bulan</span></label>
+          <label><input type="radio" name="durasi" value="12"><span>12 bulan</span></label>
+        </div>
+      </fieldset>
+      <div class="isian">
+        <label for="bNama">Nama lengkap</label>
+        <input id="bNama" autocomplete="name" maxlength="80" required>
+      </div>
+      <div class="isian">
+        <label for="bWa">Nomor WhatsApp</label>
+        <input id="bWa" type="tel" inputmode="tel" autocomplete="tel" placeholder="0812 3456 7890" required>
+      </div>
+      <p class="galat lebar" id="galatBooking" role="alert"></p>
+      <button class="tombol lebar" id="kirimBooking">Ajukan booking</button>
+    </form>
+    <aside class="nota" id="nota" aria-live="polite"></aside>
+  </section>
+
+  <section class="ingat" id="pengingat">
+    <div class="alur">
+      <h2>Diingatkan sebelum telat bayar</h2>
+      <p>Pengingat dikirim lewat WhatsApp di lima waktu. Klik waktunya untuk melihat contoh pesan.</p>
+      <div class="garis" id="tahap" role="group" aria-label="Waktu pengingat"></div>
+      <div class="chat"><p id="contohPesan" aria-live="polite"></p></div>
+    </div>
+    <div class="cek">
+      <h3>Cek tagihanmu</h3>
+      <form id="formCek" novalidate>
+        <div class="isian"><label for="cKode">Kode booking</label><input id="cKode" placeholder="KL-XXXXXX" autocomplete="off" autocapitalize="characters" required></div>
+        <div class="isian"><label for="cWa">4 angka terakhir WhatsApp</label><input id="cWa" inputmode="numeric" maxlength="4" autocomplete="off" required></div>
+        <p class="galat" id="galatCek" role="alert"></p>
+        <button class="tombol">Lihat tagihan</button>
+      </form>
+      <details class="lupa">
+        <summary>Lupa kode booking?</summary>
+        <form id="formLupa" novalidate>
+          <div class="isian"><label for="lWa">Nomor WhatsApp saat booking</label><input id="lWa" type="tel" inputmode="tel" autocomplete="tel" placeholder="0812 3456 7890" required></div>
+          <p id="infoLupa" role="status"></p>
+          <button class="tombol polos">Kirim kode ke WhatsApp</button>
+        </form>
+      </details>
+      <div id="hasilCek" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="pita tanya">
+    <div>
+      <h2>Mau lihat langsung?</h2>
+      <p class="redup">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+      <form id="formSurvei" novalidate>
+        <div class="isian"><label for="sNama">Nama</label><input id="sNama" autocomplete="name" maxlength="80" required></div>
+        <div class="isian"><label for="sWa">Nomor WhatsApp</label><input id="sWa" type="tel" inputmode="tel" autocomplete="tel" placeholder="0812 3456 7890" required></div>
+        <div class="isian"><label for="sTanggal">Tanggal survei</label><input id="sTanggal" type="date" required></div>
+        <p id="infoSurvei" role="status"></p>
+        <button class="tombol">Jadwalkan survei</button>
+      </form>
+    </div>
+    <div>
+      <h2>Sering ditanyakan</h2>
+      <details open><summary>Apakah bisa survei dulu sebelum booking?</summary><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p></details>
+      <details><summary>Kapan deposit dikembalikan?</summary><p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p></details>
+      <details><summary>Bolehkah menerima tamu?</summary><p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p></details>
+      <details><summary>Bagaimana cara memperpanjang sewa?</summary><p>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div>
+    <p class="logo">Kost-Lite</p>
+    <p id="alamat"></p>
+  </div>
+  <nav aria-label="Menu bawah">
+    <a href="#kamar">Kamar</a><a href="#fasilitas">Fasilitas</a><a href="#booking">Booking</a><a href="#pengingat">Cek tagihan</a><a href="/admin">Masuk pemilik</a>
+  </nav>
+  <p class="catatan" id="catatan"></p>
+</footer>
+
+<dialog class="galeri" id="galeri" aria-labelledby="galJudul">
+  <div class="galAtas"><h3 id="galJudul"></h3><button type="button" class="ikon" id="galTutup" aria-label="Tutup"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></button></div>
+  <div class="galUtama">
+    <img id="galGambar" alt="">
+    <button type="button" class="ikon kiri" id="galMundur" aria-label="Foto sebelumnya"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button type="button" class="ikon kanan" id="galMaju" aria-label="Foto berikutnya"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M9 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </div>
+  <div class="galKecil" id="galKecil"></div>
+  <div class="galBawah"><p id="galKet" aria-live="polite"></p><button type="button" class="tombol" id="galBooking">Booking kamar ini</button></div>
+</dialog>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

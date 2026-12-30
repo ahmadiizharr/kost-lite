@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Kost-Lite pemilik</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@600;700&family=Figtree:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/admin.css">
+</head>
+<body>
+<main class="masuk" id="masuk" hidden>
+  <a class="logo" href="/">Kost-Lite</a>
+  <h1>Masuk pemilik</h1>
+  <form id="formMasuk">
+    <div class="isian"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required></div>
+    <p class="galat" id="galatMasuk" role="alert"></p>
+    <button class="tombol">Masuk</button>
+    <p class="redup">Password ada di file .env pada folder proyek.</p>
+  </form>
+</main>
+
+<div class="rangka" id="panel" hidden>
+<header class="samping">
+  <a class="logo" href="/" title="Lihat situs">Kost-Lite</a>
+  <nav id="tab" aria-label="Menu pemilik"></nav>
+  <button class="tombol polos" id="keluar">Keluar</button>
+</header>
+<main class="utama">
+  <div class="beranda" data-tab="hari">
+    <div class="sapa"><div><p class="redup" id="tanggal"></p><h1 id="judulHari"></h1></div><a class="kabel" id="kabelWa" href="#wa"></a></div>
+    <section class="kpi" id="ringkas" aria-label="Ringkasan"></section>
+    <div class="dua">
+      <section class="kartu" aria-labelledby="hTugas"><h2 id="hTugas">Perlu dikerjakan</h2><div id="tugas"></div></section>
+      <div class="tumpuk">
+        <section class="kartu" aria-labelledby="hDenah"><h2 id="hDenah">Kamar</h2><p class="redup" id="ketDenah"></p><div class="denah" id="denah"></div></section>
+        <section class="kartu" aria-labelledby="hUang"><h2 id="hUang">Uang masuk</h2><p class="redup">6 bulan terakhir, termasuk deposit</p><ol class="batang" id="batang"></ol></section>
+      </div>
+    </div>
+  </div>
+
+  <section class="isi" data-tab="booking">
+    <div class="judulBagian"><h2>Kode booking</h2><div class="cari"><label for="cariBooking">Cari kode, nama, kamar, atau nomor</label><input id="cariBooking" type="search" autocomplete="off"></div></div>
+    <div class="saring" data-saring="booking" role="group" aria-label="Saring booking"></div>
+    <div id="booking"></div>
+  </section>
+
+  <section class="isi" data-tab="crm">
+    <div class="judulBagian"><h2>Kontak</h2><button class="tombol" id="bukaTambah">Tambah prospek</button></div>
+    <div class="alat"><div class="saring" data-saring="crm" role="group" aria-label="Saring tahap kontak"></div>
+      <input id="cariKontak" type="search" autocomplete="off" placeholder="Cari nama atau nomor" aria-label="Cari nama atau nomor"></div>
+    <div id="daftarKontak"></div>
+  </section>
+
+  <section class="isi" data-tab="tagihan">
+    <div class="judulBagian"><h2>Tagihan</h2><div class="saring" data-saring="tagihan" role="group" aria-label="Saring tagihan"></div></div>
+    <div id="tagihan"></div>
+  </section>
+
+  <section class="isi" data-tab="kamar">
+    <h2>Kamar dan foto</h2>
+    <p class="redup">Foto pertama menjadi sampul di landing page. Maksimal 8 foto per kamar. Selama belum ada foto, yang tampil adalah ilustrasi.</p>
+    <div id="kamar"></div>
+  </section>
+
+  <section class="isi" data-tab="wa">
+    <h2>WhatsApp</h2>
+    <div id="statusWa"></div>
+    <div id="wa"></div>
+  </section>
+</main>
+</div>
+
+<dialog class="kontak" id="kontak" aria-labelledby="kontakNama"><div id="kontakIsi"></div></dialog>
+<dialog class="kontak kecil" id="tambah" aria-labelledby="judulTambah">
+  <form id="formKontak" novalidate>
+    <div class="kepalaKontak"><h3 id="judulTambah">Tambah prospek</h3>
+      <button type="button" class="ikon" id="tutupTambah" aria-label="Tutup"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></button></div>
+    <div><label for="kNama">Nama</label><input id="kNama" maxlength="80" autocomplete="off" required></div>
+    <div><label for="kWa">Nomor WhatsApp</label><input id="kWa" type="tel" inputmode="tel" autocomplete="off" placeholder="0812 3456 7890" required></div>
+    <div><label for="kCatatan">Catatan (boleh kosong)</label><textarea id="kCatatan" maxlength="1000"></textarea></div>
+    <p class="galat" id="galatTambah" role="alert"></p>
+    <div class="aksi kanan2"><button type="button" class="tombol polos" id="batalTambah">Batal</button><button class="tombol">Simpan prospek</button></div>
+  </form>
+</dialog>
+<dialog class="kontak kecil" id="yakin" aria-labelledby="yakinTeks">
+  <p id="yakinTeks"></p>
+  <div class="aksi kanan2"><button type="button" class="tombol polos" id="yakinTidak">Batal</button><button type="button" class="tombol" id="yakinYa"></button></div>
+</dialog>
+<div class="toast" id="toast" role="status" hidden></div>
+<input type="file" id="berkas" accept="image/jpeg,image/png,image/webp" multiple hidden>
+<script type="module" src="/admin.js"></script>
+</body>
+</html>
