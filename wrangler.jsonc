@@ -1,7 +1,9 @@
 // Situs demo di Cloudflare Workers. Nama ini harus sama dengan nama Worker di dashboard.
 {
-  "name": "kost-lite-demo",
+  "name": "kost-lite",
   "compatibility_date": "2026-12-30",
+  // Dijalankan otomatis sebelum deploy, jadi Build command di dashboard boleh kosong.
+  "build": { "command": "npm run build", "watch_dir": ["public", "lib", "demo"] },
   "assets": {
     "directory": "./dist",
     "not_found_handling": "404-page"

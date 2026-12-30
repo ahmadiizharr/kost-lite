@@ -53,7 +53,7 @@ Mencoba di komputer sendiri: `npm install`, lalu `npm run demo`, dan buka http:/
 Menghubungkan ke Cloudflare lewat GitHub (sekali saja):
 
 1. Di dashboard Cloudflare, buka Workers & Pages, lalu Create application, pilih GitHub, dan pilih repo ini.
-2. Isi nama proyek `kost-lite-demo` (harus sama dengan `name` di `wrangler.jsonc`), Build command `npm run build`, Deploy command `npx wrangler deploy`.
+2. Isi nama proyek `kost-lite` (harus sama dengan `name` di `wrangler.jsonc`) dan Deploy command `npx wrangler deploy`. Build command boleh kosong, karena build dijalankan dari `wrangler.jsonc`.
 3. Klik Save and Deploy. Setelah itu, setiap push ke cabang `main` memperbarui demo.
 
 File `.env` dan folder `data/` tidak ikut ke GitHub. `config.json` ikut, jadi simpan repo sebagai private kalau sudah berisi nomor dan rekening asli. Demo selalu memakai nomor dan rekening contoh.

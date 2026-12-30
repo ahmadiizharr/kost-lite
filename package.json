@@ -10,7 +10,7 @@
     "start": "node server.js",
     "dev": "node --watch server.js",
     "build": "node demo/build.mjs",
-    "demo": "npm run build && npx wrangler dev --port 4322"
+    "demo": "npx wrangler dev --port 4322"
   },
   "devDependencies": {
     "sql.js": "1.17.0"
